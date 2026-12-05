@@ -113,9 +113,9 @@
   </div>
 </footer>
 <script>
-// Online sign-up: set OPEN to true once the SIRET is received and the Worker accepts sign-ups (docs/INSCRIPTION.md).
-const OPEN = false;
-const ENDPOINT = "https://effikia-inscription.effikia.workers.dev/signup";
+// Online sign-up, open since 5 Dec 2026 (docs/INSCRIPTION.md). false = the page offers to ask for the trial by email.
+const OPEN = true;
+const ENDPOINT = "https://espace.effikia.fr/signup";
 const f = document.getElementById("f"), msg = document.getElementById("msg"), go = document.getElementById("go");
 (OPEN ? f : document.getElementById("closed")).hidden = false;
 function show(text, ok) { msg.textContent = text; msg.className = ok ? "ok" : "err"; }
