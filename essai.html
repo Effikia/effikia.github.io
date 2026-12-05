@@ -96,6 +96,8 @@
         <label class="check"><input type="checkbox" id="consent" name="consent" required>
           <span>J'accepte les <a href="cgv.html" target="_blank">conditions générales de vente</a> et j'ai lu la <a href="confidentialite.html" target="_blank">politique de confidentialité</a>. Je demande l'essai pour les besoins de mon entreprise.</span></label>
 
+        <div id="ts" style="margin:14px 0 4px;min-height:0"></div>
+
         <button class="btn" type="submit" id="go">Recevoir mon lien de confirmation</button>
         <div id="msg" role="status"></div>
         <p class="note">Vous recevrez un email avec un lien à cliquer pour activer l'essai.</p>
@@ -119,6 +121,17 @@
 // Online sign-up, open since 5 Dec 2026 (docs/INSCRIPTION.md). false = the page offers to ask for the trial by email.
 const OPEN = true;
 const ENDPOINT = "https://espace.effikia.fr/signup";
+// Cloudflare Turnstile (anti-robot, no puzzle for most visitors): public site key; "" = no widget.
+const TURNSTILE_SITEKEY = "0x4AAAAAAGhk6sY2m0f3Ou-w";
+let tsWidget = null;
+function tsReset() { if (tsWidget !== null && window.turnstile) window.turnstile.reset(tsWidget); }
+if (OPEN && TURNSTILE_SITEKEY) {
+  window.tsLoaded = () => { tsWidget = window.turnstile.render("#ts", { sitekey: TURNSTILE_SITEKEY, language: "fr", action: "essai" }); };
+  const s = document.createElement("script");
+  s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsLoaded&render=explicit";
+  s.async = true;
+  document.head.appendChild(s);
+}
 const f = document.getElementById("f"), msg = document.getElementById("msg"), go = document.getElementById("go");
 (OPEN ? f : document.getElementById("closed")).hidden = false;
 function show(text, ok) { msg.textContent = text; msg.className = ok ? "ok" : "err"; }
@@ -127,6 +140,8 @@ f.addEventListener("submit", async (e) => {
   if (!f.consent.checked) return show("Merci d'accepter les conditions générales de vente.", false);
   const body = Object.fromEntries(new FormData(f));
   body.consent = true;
+  if (TURNSTILE_SITEKEY && !body["cf-turnstile-response"])
+    return show("Vérification anti-robot en cours : patientez une seconde puis cliquez à nouveau.", false);
   go.disabled = true;
   try {
     const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -134,6 +149,7 @@ f.addEventListener("submit", async (e) => {
     if (r.ok) { show("C'est noté ! Ouvrez l'email que nous venons de vous envoyer (pensez aux indésirables) et cliquez sur le lien pour activer l'essai.", true); f.reset(); }
     else show(data.error || "Erreur : réessayez, ou écrivez à contact@effikia.fr.", false);
   } catch { show("Connexion impossible : réessayez, ou écrivez à contact@effikia.fr.", false); }
+  tsReset(); // a token is valid only once
   go.disabled = false;
 });
 </script>
