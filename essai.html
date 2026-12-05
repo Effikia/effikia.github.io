@@ -73,6 +73,9 @@
         <label for="siren">SIREN de l'entreprise <span class="hint">(9 chiffres ; un essai par entreprise)</span></label>
         <input type="text" id="siren" name="siren" required inputmode="numeric" placeholder="123 456 789">
 
+        <label for="company">Nom de l'entreprise <span class="hint">(facultatif : utile si elle n'apparaît pas dans l'annuaire public)</span></label>
+        <input type="text" id="company" name="company" maxlength="120" autocomplete="organization">
+
         <label for="trade">Métier</label>
         <select id="trade" name="trade">
           <option value="couverture">Couverture, charpente, zinguerie (couvreur)</option>
