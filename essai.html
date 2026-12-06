@@ -23,6 +23,15 @@
 #msg.err { display: block; background: color-mix(in srgb, var(--bad) 15%, transparent); }
 .signup .btn { margin-top: 20px; width: 100%; }
 .signup .btn[disabled] { opacity: .6; cursor: wait; }
+.signup fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.signup legend { font-weight: 650; margin: 24px 0 8px; padding: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup .chips label { display: inline-flex; align-items: center; gap: 7px; margin: 0; font-weight: 400; font-size: 15px;
+  padding: 7px 12px; border: 1.5px solid var(--line); border-radius: 999px; cursor: pointer; }
+.chips input { accent-color: var(--blue); margin: 0; }
+.signup .chips label:has(input:checked) { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, transparent); }
+.for-whom { margin: 0 0 6px; padding: 10px 14px; border-radius: 10px; font-size: 15px;
+  background: color-mix(in srgb, var(--blue) 9%, transparent); }
 @media (max-width: 900px) { .signup { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -48,7 +57,7 @@
     <div>
       <span class="eyebrow">Essai gratuit</span>
       <h1>14 jours pour juger sur pièces</h1>
-      <p class="lead">Recevez chaque matin les appels d'offres de votre métier et de vos départements, analysés. Sans carte bancaire : les envois s'arrêtent tout seuls à la fin de l'essai.</p>
+      <p class="lead">Recevez chaque matin uniquement les appels d'offres faits pour votre entreprise : vos spécialités, vos départements, la taille de vos chantiers. Sans carte bancaire : les envois s'arrêtent tout seuls à la fin de l'essai.</p>
       <ul class="checklist">
         <li>Premier email dès le lendemain matin</li>
         <li>Lien vers le dossier de consultation, montant, conseil</li>
@@ -67,7 +76,8 @@
       </div>
 
       <form id="f" novalidate hidden>
-        <label for="email" style="margin-top:0">Email qui recevra les appels d'offres</label>
+        <p class="for-whom">Effikia est conçu pour les <strong>couvreurs, charpentiers et zingueurs</strong>. Vos réponses ci-dessous règlent le tri dès le premier email ; tout reste modifiable ensuite dans votre espace client.</p>
+        <label for="email">Email qui recevra les appels d'offres</label>
         <input type="email" id="email" name="email" required autocomplete="email">
 
         <label for="siren">SIREN de l'entreprise <span class="hint">(9 chiffres ; un essai par entreprise)</span></label>
@@ -76,20 +86,50 @@
         <label for="company">Nom de l'entreprise <span class="hint">(facultatif : utile si elle n'apparaît pas dans l'annuaire public)</span></label>
         <input type="text" id="company" name="company" maxlength="120" autocomplete="organization">
 
-        <label for="trade">Métier</label>
-        <select id="trade" name="trade">
-          <option value="couverture">Couverture, charpente, zinguerie (couvreur)</option>
-          <option value="btp">Bâtiment et travaux publics (tous métiers)</option>
-        </select>
-
+        <input type="hidden" name="trade" value="couverture">
         <label for="departments">Départements <span class="hint">(numéros séparés par des virgules, 15 au maximum)</span></label>
         <input type="text" id="departments" name="departments" required placeholder="75, 92, 93, 94">
 
-        <label for="description">Vos activités <span class="hint">(facultatif : « zinc et ardoise, monuments historiques »…)</span></label>
-        <textarea id="description" name="description" maxlength="500"></textarea>
+        <fieldset>
+          <legend>Vos spécialités <span class="hint">(cochez tout ce que vous faites)</span></legend>
+          <div class="chips">
+            <label><input type="checkbox" name="specialties" value="tuiles"> Tuiles</label>
+            <label><input type="checkbox" name="specialties" value="ardoise"> Ardoise</label>
+            <label><input type="checkbox" name="specialties" value="metal"> Bac acier, métal</label>
+            <label><input type="checkbox" name="specialties" value="zinguerie"> Zinguerie</label>
+            <label><input type="checkbox" name="specialties" value="charpente"> Charpente bois</label>
+            <label><input type="checkbox" name="specialties" value="etancheite"> Étanchéité toitures-terrasses</label>
+            <label><input type="checkbox" name="specialties" value="bardage"> Bardage</label>
+            <label><input type="checkbox" name="specialties" value="desamiantage"> Désamiantage de toiture</label>
+            <label><input type="checkbox" name="specialties" value="photovoltaique"> Photovoltaïque en toiture</label>
+            <label><input type="checkbox" name="specialties" value="patrimoine"> Monuments historiques, patrimoine</label>
+          </div>
+        </fieldset>
 
-        <label for="certifications">Qualifications <span class="hint">(facultatif, séparées par des virgules : Qualibat 3111, RGE…)</span></label>
+        <fieldset>
+          <legend>Taille des chantiers recherchés <span class="hint">(montant du lot ; rien coché = toutes tailles)</span></legend>
+          <div class="chips">
+            <label><input type="checkbox" name="sizes" value="petit"> Jusqu'à 50 000 €</label>
+            <label><input type="checkbox" name="sizes" value="moyen"> 50 000 à 200 000 €</label>
+            <label><input type="checkbox" name="sizes" value="grand"> Plus de 200 000 €</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Vos qualifications <span class="hint">(facultatif)</span></legend>
+          <div class="chips">
+            <label><input type="checkbox" name="qualifs" value="Qualibat couverture"> Qualibat couverture</label>
+            <label><input type="checkbox" name="qualifs" value="Qualibat charpente"> Qualibat charpente</label>
+            <label><input type="checkbox" name="qualifs" value="Qualibat étanchéité"> Qualibat étanchéité</label>
+            <label><input type="checkbox" name="qualifs" value="RGE"> RGE</label>
+            <label><input type="checkbox" name="qualifs" value="QualiPV"> QualiPV (photovoltaïque)</label>
+          </div>
+        </fieldset>
+        <label for="certifications">Autres qualifications ou codes précis <span class="hint">(facultatif, séparés par des virgules : Qualibat 3111…)</span></label>
         <input type="text" id="certifications" name="certifications">
+
+        <label for="description">Précisions sur votre activité <span class="hint">(facultatif : types de bâtiments, clients…)</span></label>
+        <textarea id="description" name="description" maxlength="500"></textarea>
 
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -137,8 +177,11 @@ const f = document.getElementById("f"), msg = document.getElementById("msg"), go
 function show(text, ok) { msg.textContent = text; msg.className = ok ? "ok" : "err"; }
 f.addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (!new FormData(f).getAll("specialties").length) return show("Cochez au moins une spécialité : c'est ce qui permet de trier les appels d'offres pour vous.", false);
   if (!f.consent.checked) return show("Merci d'accepter les conditions générales de vente.", false);
-  const body = Object.fromEntries(new FormData(f));
+  const fd = new FormData(f);
+  const body = Object.fromEntries(fd);
+  for (const k of ["specialties", "sizes", "qualifs"]) body[k] = fd.getAll(k);
   body.consent = true;
   if (TURNSTILE_SITEKEY && !body["cf-turnstile-response"])
     return show("Vérification anti-robot en cours : patientez une seconde puis cliquez à nouveau.", false);
