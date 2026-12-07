@@ -1,99 +1,182 @@
 <!doctype html>
 <html lang="fr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Exemple d'email du matin - Effikia</title>
-<meta name="description" content="Un vrai email Effikia du 3 décembre 2026 : les appels d'offres de couverture publiés la veille au BOAMP, résumés et analysés.">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exemple d'email du matin · Effikia</title>
+<meta name="description" content="Un vrai email Effikia du 7 décembre 2026 : les appels d'offres de couverture publiés la veille au BOAMP, résumés et analysés.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Email styles. Inline styles carry the light theme (every client); these rules add the dark theme and
+   phone layout where the client supports <style> (Apple Mail, Outlook for Mac/iOS, Thunderbird, Gmail apps…).
+   Colours: the effikia.fr palette (site/style.css). */
+.ek a { text-decoration: none; }
+@media (max-width: 600px) {
+  .ek .ek-pad { padding-left: 16px !important; padding-right: 16px !important; }
+  .ek .ek-h1 { font-size: 22px !important; }
+  .ek .ek-chip { display: block !important; margin: 0 0 6px !important; }
+  .ek .ek-k { width: 92px !important; }
+  .ek .ek-btn { display: block !important; text-align: center !important; margin: 0 0 8px !important; }
+}
+@media (prefers-color-scheme: dark) {
+  .ek, .ek .ek-bg { background: #0a1022 !important; }
+  .ek .ek-card { background: #111a33 !important; border-color: #24314f !important; }
+  .ek .ek-ink, .ek .ek-ink a { color: #e8eefc !important; }
+  .ek .ek-muted, .ek .ek-muted a { color: #9aa6c2 !important; }
+  .ek .ek-line { border-color: #24314f !important; }
+  .ek .ek-soft { background: #152246 !important; border-color: #24314f !important; }
+  .ek .ek-link { color: #8fb0ff !important; }
+  .ek .ek-ghost { color: #8fb0ff !important; border-color: #33467a !important; }
+  .ek .ek-c-prioritaire { color: #3fcf96 !important; } .ek .ek-t-prioritaire { background: #0f2a22 !important; }
+  .ek .ek-c-a_etudier { color: #f0b04f !important; } .ek .ek-t-a_etudier { background: #2e2412 !important; }
+  .ek .ek-c-pour_info { color: #b4bfd9 !important; } .ek .ek-t-pour_info { background: #1a2440 !important; }
+  .ek .ek-warnbox { background: #2e2412 !important; border-color: #5a4318 !important; color: #f6d79c !important; }
+  .ek .ek-urgent { background: #3a1418 !important; color: #ff9aa1 !important; }
+  .ek .ek-pill { background: #1c2b55 !important; color: #b9ccff !important; }
+  .ek .ek-wordmark { color: #e8eefc !important; }
+}
+.ex-intro { padding: 40px 0 8px; }
+.ex-intro h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 10px 0 12px; letter-spacing: -.02em; }
+.ex-intro p { color: var(--muted); max-width: 720px; margin: 0 0 8px; }
+.ex-legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+.ex-legend li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 14px; flex: 1 1 220px; }
+.ex-legend b { display: block; margin-bottom: 2px; }
+.mailwin { max-width: 720px; margin: 28px auto 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+.mailwin-bar { display: flex; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.mailwin-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); display: block; }
+.mailwin-head { padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.6; color: var(--muted); }
+.mailwin-head b { color: var(--ink); font-weight: 650; }
+.mailwin-head .subj { font-size: 17px; color: var(--ink); font-weight: 700; margin-bottom: 4px; }
+.ex-cta { text-align: center; padding: 36px 0 56px; }
+.ex-cta p { color: var(--muted); margin: 0 0 16px; }
+</style>
 </head>
-<body style="margin:0;background:#f4f5f7;font-family:Arial,Helvetica,sans-serif;color:#1d2433;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f5f7;"><tr><td align="center" style="padding:16px;">
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/logo-96.png" alt="" width="40" height="40"><span>Effik<b>ia</b></span></a>
+    <input type="checkbox" id="menu" class="menu-toggle" aria-label="Ouvrir le menu">
+    <label for="menu" class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="index.html#fonctionnement">Fonctionnement</a>
+      <a href="exemple.html" aria-current="page">Exemple</a>
+      <a href="index.html#tarifs">Tarifs</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="https://espace.effikia.fr/">Espace client</a>
+      <a class="btn" href="essai.html">Essai gratuit</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="ex-intro">
+  <div class="wrap">
+    <span class="eyebrow">Exemple réel · mis à jour automatiquement</span>
+    <h1>L'email reçu le 7 décembre 2026</h1>
+    <p>Voici l'email que Effikia a envoyé ce matin-là à une entreprise de couverture <em>fictive</em> intervenant dans les départements 75, 77, 78, 91, 92, 93, 94, 95. Les appels d'offres sont de vrais avis publiés la veille au BOAMP, analysés pour cette entreprise.</p>
+    <ul class="ex-legend"><li><b>🎯 Fait pour vous</b>Votre métier est l&#39;objet du marché, dans votre zone, sans exigence bloquante connue.</li><li><b>🔍 À vérifier</b>Vraie opportunité, mais un point reste à vérifier avant de répondre.</li><li><b>🤝 En sous-traitance ou groupement</b>Votre métier n&#39;est qu&#39;une partie du marché : à viser avec une entreprise générale ou d&#39;autres artisans.</li>
+    </ul>
+  </div>
+</section>
+<div class="wrap">
+  <div class="mailwin">
+    <div class="mailwin-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="mailwin-head">
+      <div class="subj">1 appel d&#39;offres couverture · 7 décembre 2026</div>
+      <b>Effikia</b> &lt;contact@effikia.fr&gt; · reçu le 7 décembre 2026 vers 5 h 35
+    </div>
+    
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="ek ek-bg" style="background:#f6f8fc;font-family:-apple-system,BlinkMacSystemFont,&#39;Segoe UI&#39;,Roboto,Helvetica,Arial,sans-serif;color:#0d1530;">
+<tr><td align="center" style="padding:20px 12px 28px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;">
-  
-  <tr><td style="background:#eaf1ff;border:1px solid #c3d4ff;border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.5;margin-bottom:12px;">
-    <strong>Exemple réel</strong> : voici l'email que Effikia a envoyé le 3 décembre 2026 à une entreprise de couverture <em>fictive</em> intervenant dans les départements 75, 77, 78, 91, 92, 93, 94, 95.
-    Les appels d'offres sont de vrais avis publiés la veille au BOAMP. Cette page est mise à jour automatiquement.
-    <div style="margin-top:10px;"><a href="https://effikia.fr/" style="display:inline-block;background:#1f4fe0;color:#fff;text-decoration:none;padding:9px 14px;border-radius:6px;font-weight:bold;">Recevoir le mien : essai gratuit de 14 jours</a></div>
-  </td></tr>
-  <tr><td style="height:12px;"></td></tr>
-  
-  <tr><td style="padding:4px 0 14px;">
-    <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-      <td style="width:36px;"><img src="https://effikia.fr/img/logo-96.png" width="36" height="36" alt="" style="display:block;border:0;"></td>
-      <td style="padding-left:8px;font-size:20px;font-weight:800;letter-spacing:-.02em;color:#0d1530;">Effik<span style="color:#1f4fe0;">ia</span></td>
+  <tr><td style="height:4px;background:#1f4fe0;background-image:linear-gradient(90deg,#22d6f2,#2d8cf0 45%,#1f3fe0);border-radius:4px 4px 0 0;font-size:0;line-height:0;">&nbsp;</td></tr>
+  <tr><td class="ek-card ek-pad" style="background:#ffffff;border:1px solid #dde3ef;border-top:0;border-radius:0 0 14px 14px;padding:18px 24px 22px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+      <td style="width:40px;vertical-align:middle;"><img src="img/logo-96.png" width="40" height="40" alt="" style="display:block;border:0;width:40px;height:40px;"></td>
+      <td class="ek-wordmark" style="padding-left:10px;vertical-align:middle;font-size:21px;font-weight:800;letter-spacing:-.02em;color:#0d1530;">Effik<span style="color:#2d8cf0;">ia</span></td>
+      <td class="ek-muted" align="right" style="vertical-align:middle;font-size:13px;color:#56607a;">7 décembre 2026</td>
     </tr></table>
+    <div class="ek-h1 ek-ink" style="font-size:24px;line-height:1.25;font-weight:800;letter-spacing:-.01em;color:#0d1530;margin:20px 0 6px;">1 appel d'offres pour vous ce matin</div>
+    <div class="ek-muted" style="font-size:14px;line-height:1.5;color:#56607a;">
+      Couverture, charpente, zinguerie (couvreur) · Couverture Exemple (entreprise fictive)<br>299 avis lus au BOAMP hier, 1 retenu pour votre métier et votre zone.
+    </div>
+    <div style="margin-top:14px;">
+      <span class="ek-chip ek-t-a_etudier ek-c-a_etudier" style="display:inline-block;background:#fdf1df;color:#b26a00;border-radius:999px;padding:5px 12px;margin:0 6px 6px 0;font-size:13px;font-weight:700;">🔍 1 à vérifier</span>
+    </div>
   </td></tr>
-  <tr><td style="padding:0 0 16px;">
-    <div style="font-size:20px;font-weight:bold;">Appels d'offres : Couverture, charpente, zinguerie (couvreur)</div>
-    <div style="font-size:14px;color:#5a6275;">Couverture Exemple (entreprise fictive) · 3 décembre 2026 · 416 avis BOAMP analysés, 2 retenus</div>
+  <tr><td style="height:14px;font-size:0;line-height:0;">&nbsp;</td></tr>
+  <tr><td class="ek-card" style="background:#ffffff;border:1px solid #dde3ef;border-radius:14px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      <tr><td class="ek-t-a_etudier ek-pad" style="background:#fdf1df;border-radius:13px 13px 0 0;padding:12px 24px;">
+        <div class="ek-c-a_etudier" style="font-size:13px;font-weight:800;letter-spacing:.05em;color:#b26a00;">🔍 À VÉRIFIER</div>
+        <div class="ek-c-a_etudier" style="font-size:13px;line-height:1.4;color:#b26a00;margin-top:2px;">Vraie opportunité, mais un point reste à vérifier avant de répondre.</div>
+      </td></tr>
+      <tr><td class="ek-pad" style="padding:18px 24px 20px;">
+        <div class="ek-ink" style="font-size:18px;line-height:1.35;font-weight:700;"><a href="https://www.boamp.fr/pages/avis/?q=idweb:26-117835" style="color:#0d1530;">Restauration et rénovation technique du théâtre Montansier (AO 8 lots)</a></div>
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 4px;font-size:14px;line-height:1.45;">
+          <tr><td class="ek-k ek-muted" style="width:120px;padding:3px 0;color:#56607a;vertical-align:top;">Acheteur</td><td class="ek-ink" style="padding:3px 0;color:#0d1530;">Ville de Versailles</td></tr>
+          <tr><td class="ek-k ek-muted" style="padding:3px 0;color:#56607a;vertical-align:top;">Lieu</td><td class="ek-ink" style="padding:3px 0;color:#0d1530;">Département 78</td></tr>
+          <tr><td class="ek-k ek-muted" style="padding:3px 0;color:#56607a;vertical-align:top;">Date limite</td><td class="ek-ink" style="padding:3px 0;color:#0d1530;"><strong>05/01/2027</strong>
+            <span class="ek-pill" style="display:inline-block;margin-left:6px;border-radius:6px;padding:0 7px;font-size:12px;font-weight:700;background:#eef3fd;color:#1734b8;">dans 29 j</span></td></tr>
+          <tr><td class="ek-k ek-muted" style="padding:3px 0;color:#56607a;vertical-align:top;">Lots concernés</td><td class="ek-ink" style="padding:3px 0;color:#0d1530;">Lot n°2 - Charpente / Pans de bois - Couverture - Serrurerie</td></tr>
+        </table>
+
+        <div class="ek-ink" style="font-size:15px;line-height:1.55;color:#0d1530;margin-top:10px;">La Ville de Versailles lance un appel d&#39;offres ouvert en 8 lots pour la restauration et la rénovation technique du théâtre Montansier, 13 rue des Réservoirs à Versailles (78). La consultation porte sur les lots 1, 2, 4, 5, 8, 9, 10 et 11. D&#39;autres lots (menuiseries extérieures, décors peints, textiles, mobilier) font l&#39;objet de consultations distinctes.</div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:14px;"><tr>
+          <td class="ek-soft" style="background:#eef3fd;border-left:4px solid #1f4fe0;border-radius:8px;padding:12px 14px;">
+            <div class="ek-link" style="font-size:12px;font-weight:800;letter-spacing:.05em;color:#1734b8;">💡 NOTRE CONSEIL</div>
+            <div class="ek-ink" style="font-size:15px;line-height:1.55;color:#0d1530;margin-top:4px;">Réservez dès maintenant une visite obligatoire via Yoann Dassé ou Marion Toutin (06 21 30 77 68 ou 06 12 93 43 93), avant la date limite du 05/01/2027 (retenir 11h, horaire le plus prudent). Lors de la visite, demandez quelle part de couverture et de zinguerie comprend le lot 2 et vérifiez dans le règlement de consultation les exigences patrimoniales et la clause d&#39;insertion avant de décider si vous candidatez seul ou en groupement.</div>
+          </td></tr></table>
+        <div class="ek-ink" style="font-size:14px;font-weight:700;color:#0d1530;margin-top:16px;">Pourquoi ce classement</div>
+        <ul class="ek-muted" style="font-size:14px;line-height:1.5;color:#3d4660;margin:6px 0 0;padding-left:20px;"><li style="margin-bottom:4px;">Le lot 2 (charpente, pans de bois, couverture, serrurerie) correspond au métier de l&#39;entreprise et le code CPV 45261000 figure dans l&#39;avis.</li><li style="margin-bottom:4px;">Versailles (78) fait partie des départements couverts.</li><li style="margin-bottom:4px;">Le lot est mixte : la part de couverture n&#39;est pas détaillée et la zinguerie n&#39;est pas mentionnée, ce qui rend l&#39;opportunité incertaine.</li><li style="margin-bottom:4px;">La visite du site est obligatoire sur rendez-vous, avec des créneaux attribués au fur et à mesure.</li><li style="margin-bottom:4px;">Le lot 2 inclut la serrurerie et les pans de bois, hors de votre profil déclaré : une sous-traitance ou un groupement peut être nécessaire.</li><li style="margin-bottom:4px;">Votre référence de réfection de toiture d&#39;un groupe scolaire (180 000 € HT) est de taille comparable, mais l&#39;avis ne donne ni montant estimé ni durée.</li><li style="margin-bottom:4px;">Un bâtiment de théâtre en restauration peut comporter des exigences patrimoniales non détaillées dans l&#39;avis.</li></ul>
+        <div class="ek-ink" style="font-size:14px;font-weight:700;color:#0d1530;margin-top:14px;">Exigences relevées dans l'avis</div>
+        <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:6px;font-size:14px;line-height:1.45;">
+          <tr><td style="vertical-align:top;padding:2px 8px 2px 0;">⚠️</td><td class="ek-muted" style="padding:2px 0;color:#3d4660;">Visite obligatoire du site, sur rendez-vous uniquement</td></tr>
+          <tr><td style="vertical-align:top;padding:2px 8px 2px 0;">⚠️</td><td class="ek-muted" style="padding:2px 0;color:#3d4660;">Clause d&#39;insertion obligatoire sur certains lots (l&#39;avis ne précise pas si le lot 2 est concerné)</td></tr>
+          <tr><td style="vertical-align:top;padding:2px 8px 2px 0;">⚠️</td><td class="ek-muted" style="padding:2px 0;color:#3d4660;">Mémoire développement durable évalué dans les critères d&#39;attribution</td></tr>
+        </table>
+        <div class="ek-muted" style="font-size:12px;color:#56607a;margin-top:4px;">✅ vous l'avez · ❌ il vous manque · ⚠️ à vérifier</div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:14px;"><tr>
+          <td class="ek-warnbox" style="background:#fff6e8;border:1px solid #f1d6a6;border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.5;color:#6b4300;">
+            <strong>⚠️ Points de vigilance</strong><ul style="margin:4px 0 0;padding-left:18px;"><li style="margin-bottom:3px;">Date limite reportée au 05/01/2027 à 12h00 (au lieu du 30/12/2026). L&#39;en-tête indique 11:00 mais le texte rectificatif indique 12h00 : retenir l&#39;horaire le plus prudent.</li><li style="margin-bottom:3px;">La visite du site est obligatoire, sur rendez-vous. Les créneaux figurent au RC et sont attribués au fur et à mesure des réservations : à anticiper.</li><li style="margin-bottom:3px;">Le lot 2 est mixte : la serrurerie et les pans de bois sont inclus avec la charpente et la couverture. Une sous-traitance ou un groupement peut être nécessaire.</li><li style="margin-bottom:3px;">Critères d&#39;attribution : valeur technique, cohérence du prix, démarches environnementales et prix. Les pondérations ne figurent pas dans l&#39;avis.</li><li style="margin-bottom:3px;">Aucun montant estimé ni aucune durée ne sont indiqués. Une date du 03/05/2027 apparaît dans l&#39;avis, probablement le début d&#39;exécution, sans plus de précision.</li><li style="margin-bottom:3px;">Les PSE obligatoires concernent uniquement les lots 9 et 11, pas le lot 2.</li><li style="margin-bottom:3px;">La consultation est liée à une procédure MAPA « petits lots » (SL 166-5).</li><li style="margin-bottom:3px;">La facturation électronique est requise et le dépôt des offres est dématérialisé sur marches-publics.info.</li><li style="margin-bottom:3px;">Il s&#39;agit d&#39;un bâtiment de théâtre en restauration. Les exigences patrimoniales éventuelles ne sont pas détaillées dans l&#39;avis : consulter le DCE.</li></ul>
+          </td></tr></table>
+
+        <div style="margin-top:18px;"><a class="ek-btn" href="https://www.marches-publics.info/mpiaws/index.cfm?fuseaction=dematEnt.login&amp;type=DCE&amp;IDM=1909611" style="display:inline-block;background:#1f4fe0;color:#ffffff;padding:11px 18px;border-radius:9px;font-size:14px;font-weight:700;margin:0 8px 8px 0;">Dossier de consultation (DCE)</a>
+          <a class="ek-btn ek-ghost" href="https://www.boamp.fr/pages/avis/?q=idweb:26-117835" style="display:inline-block;border:1.5px solid #c9d4ec;color:#1f4fe0;padding:10px 16px;border-radius:9px;font-size:14px;font-weight:700;margin:0 8px 8px 0;">Voir l'avis BOAMP</a>
+        </div>
+        <div class="ek-muted" style="font-size:12px;color:#8a93ab;">Réf. BOAMP 26-117835</div>
+      </td></tr>
+    </table>
   </td></tr>
-  
-  
-  
-  
-  
-  <tr><td style="background:#fff;border-radius:8px;padding:18px 20px;margin-bottom:12px;border-left:5px solid #c98a0c;">
-    <div style="font-size:12px;font-weight:bold;letter-spacing:.04em;color:#c98a0c;">
-      À REGARDER
-    </div>
-    <div style="font-size:16px;font-weight:bold;margin:6px 0;"><a href="https://www.boamp.fr/pages/avis/?q=idweb:26-116038" style="color:#1d2433;">Accord-cadre de travaux de couverture, d&#39;étanchéité et d&#39;ouvrages de toiture</a></div>
-    <div style="font-size:13px;color:#5a6275;margin-bottom:8px;">
-      RATP REAL ESTATE · dép. 75, 94, 93, 92, 77, 91, 95
-      
-    </div>
-    
-    <div style="font-size:14px;line-height:1.45;">RATP REAL ESTATE lance un accord-cadre multi-attributaire à bons de commande et marchés subséquents pour des travaux de couverture, d&#39;étanchéité et d&#39;ouvrages de toiture. Il concerne des bâtiments industriels, administratifs et tertiaires, notamment des sites de transport en exploitation, en Île-de-France (75, 77, 91, 92, 93, 94, 95). Durée initiale de trois ans, reconductible deux fois un an, soit cinq ans au maximum.</div>
-    <div style="font-size:14px;line-height:1.45;margin-top:8px;background:#eef3fd;border-radius:6px;padding:8px 10px;"><strong>Ce que je ferais à votre place :</strong> Y aller sérieusement mais avec prudence : le métier est bien le vôtre, mais le montant, les volumes et les critères ne sont pas connus. Avant le 30 novembre 2026, téléchargez le règlement de consultation sur la plateforme ratprealestate.e-marchespublics.com, vérifiez la date limite réelle et les qualifications exigées, puis préparez une attestation de garantie pour la retenue de 5 %.</div>
-    <div style="font-size:14px;margin-top:6px;"><strong>Lots concernés :</strong> LOT-0001 : Travaux de couverture, d&#39;étanchéité et d&#39;ouvrages de toiture en Ile-de-France</div>
-    <ul style="font-size:14px;margin:8px 0 0;padding-left:18px;"><li>Le métier de couverture et d&#39;étanchéité est l&#39;objet même de l&#39;accord-cadre (lot unique LOT-0001), ce qui correspond bien à votre cœur de métier.</li><li>Les départements couverts par l&#39;avis (75, 77, 91, 92, 93, 94, 95) sont tous dans votre zone, dont le 93 et le 94 qui ne figurent pas au même rang que les autres.</li><li>Le marché concerne des sites de transport en exploitation : maintien de l&#39;exploitation et coordination avec les exploitants sont imposés, ce qui demande une organisation rigoureuse.</li><li>Accord-cadre multi-attributaire à bons de commande et marchés subséquents : il faut être référencé puis remis en concurrence sur chaque commande, sans volume garanti.</li><li>Vos qualifications Qualibat 3111 et 3141 correspondent aux travaux de couverture et de zinc visés, mais l&#39;avis n&#39;indique pas de qualification exigée : à confirmer dans le règlement de consultation.</li><li>La charpente n&#39;est pas citée explicitement, et les matériaux, surfaces et volumes ne sont pas précisés : la part réelle de votre métier reste à vérifier.</li><li>Aucune date limite claire : l&#39;avis mentionne 2026-11-30, 2026-12-15 et 2026-12-22 sans préciser leur nature.</li></ul>
-    
-    <div style="font-size:13px;margin-top:8px;"><strong>Exigences relevées dans l'avis :</strong></div>
-    <ul style="font-size:13px;margin:4px 0 0;padding-left:18px;">
-      <li>⚠️ Retenue de garantie de 5 %, remplaçable par une garantie à première demande ou une caution</li><li>⚠️ Exigences particulières de sécurité, de prévention des risques, de maintien de l&#39;exploitation, de qualité et d&#39;environnement</li><li>⚠️ Respect des prescriptions sur le travail en hauteur, la coordination avec les exploitants et la traçabilité des déchets</li>
-    </ul>
-    <div style="font-size:13px;margin-top:8px;color:#8a4b00;"><strong>Vigilance :</strong> Procédure négociée avec mise en concurrence préalable (neg-w-call), en secteur transport (urttb). · Date limite de réponse non indiquée clairement. L&#39;avis mentionne les dates 2026-11-30, 2026-12-15 à 09:00 et 2026-12-22, sans en préciser la nature. À vérifier sur la plateforme ratprealestate.e-marchespublics.com. · Les interventions ont lieu sur des sites de transport en exploitation, ce qui impose maintien de l&#39;exploitation et coordination avec les exploitants. · Accord-cadre multi-attributaire : les commandes passent par des bons de commande et des marchés subséquents remis en concurrence. · Financement variable selon les opérations (RATP, titulaires de DSP, sociétés bénéficiaires), avec des modalités de facturation propres à chaque montage. · Dépôt électronique obligatoire. Catalogue électronique non autorisé. · Aucun critère de sélection, qualification (ex. Qualibat) ni référence exigée n&#39;est détaillé dans l&#39;avis : ils sont renvoyés aux documents de consultation. · Montant et volumes non indiqués.</div>
-    <div style="font-size:13px;margin-top:12px;">
-      <a href="https://ratprealestate.e-marchespublics.com/pack/annonce_marche_public_27223_1195230.html" style="display:inline-block;background:#1f4fe0;color:#fff;text-decoration:none;padding:8px 12px;border-radius:6px;font-weight:bold;margin:0 8px 6px 0;">Dossier de consultation (DCE)</a>
-      <a href="https://www.boamp.fr/pages/avis/?q=idweb:26-116038">Voir l'avis complet sur le BOAMP →</a> <span style="color:#8a90a0;">réf. 26-116038</span>
-    </div>
-    
+  <tr><td style="height:14px;font-size:0;line-height:0;">&nbsp;</td></tr>
+  <tr><td class="ek-muted" style="font-size:12px;line-height:1.6;color:#7a83a0;padding:8px 6px 0;"><strong>🎯 Fait pour vous</strong> : votre métier est l&#39;objet du marché, dans votre zone, sans exigence bloquante connue.<br><strong>🔍 À vérifier</strong> : vraie opportunité, mais un point reste à vérifier avant de répondre.<br><strong>🤝 En sous-traitance ou groupement</strong> : votre métier n&#39;est qu&#39;une partie du marché : à viser avec une entreprise générale ou d&#39;autres artisans.<br>
+    <div style="height:8px;"></div>
+    Analyse automatique d'après l'avis publié au BOAMP, votre profil et les registres publics. Elle ne remplace pas la lecture du règlement de consultation.
+    <div style="height:8px;"></div><a class="ek-link" href="https://effikia.fr/essai.html" style="color:#1f4fe0;font-weight:700;">Essai gratuit de 14 jours, sans carte bancaire</a><br>
+    Source : BOAMP (DILA), données publiques sous Licence Ouverte. <a href="https://effikia.fr/cgv.html" style="color:#7a83a0;">CGV</a> · <a href="https://effikia.fr/confidentialite.html" style="color:#7a83a0;">Confidentialité</a> · Effikia, Mathieu Dabrowski EI.
   </td></tr>
-  <tr><td style="height:12px;"></td></tr>
-  
-  
-  <tr><td style="background:#fff;border-radius:8px;padding:18px 20px;margin-bottom:12px;border-left:5px solid #c98a0c;">
-    <div style="font-size:12px;font-weight:bold;letter-spacing:.04em;color:#c98a0c;">
-      À REGARDER
-    </div>
-    <div style="font-size:16px;font-weight:bold;margin:6px 0;"><a href="https://www.boamp.fr/pages/avis/?q=idweb:26-116880" style="color:#1d2433;">TRAVAUX DE MISE EN ACCESSIBILITE ET RENOVATION ENERGETIQUE DU GROUPE SCOLAIRE JOLIOT-CURIE</a></div>
-    <div style="font-size:13px;color:#5a6275;margin-bottom:8px;">
-      Mairie de Villejuif · dép. 94
-       · <strong>réponse avant le 19/01/2027</strong> (47 j)
-    </div>
-    
-    <div style="font-size:14px;line-height:1.45;">La Mairie de Villejuif (94) lance un marché de travaux de mise en accessibilité et de rénovation énergétique du groupe scolaire Joliot-Curie. Le marché est alloti en 9 lots, dont un lot dédié « Couverture - Etanchéité ». La durée du marché est de 24 mois et celle des travaux de 11 mois, préparation comprise.</div>
-    <div style="font-size:14px;line-height:1.45;margin-top:8px;background:#eef3fd;border-radius:6px;padding:8px 10px;"><strong>Ce que je ferais à votre place :</strong> Avant le 19/01/2027 à 11h00, téléchargez le règlement de la consultation sur la plateforme Maximilien pour confirmer le numéro et le périmètre du lot Couverture - Etanchéité, les qualifications exigées et si la visite est obligatoire ; inscrivez la visite sur rendez-vous dès que possible, et envisagez un groupement avec un titulaire du lot désamiantage si le lot couverture est lié.</div>
-    <div style="font-size:14px;margin-top:6px;"><strong>Lots concernés :</strong> Couverture - Etanchéité</div>
-    <ul style="font-size:14px;margin:8px 0 0;padding-left:18px;"><li>Le département 94 fait partie de vos départements couverts.</li><li>Un lot dédié « Couverture - Etanchéité » existe, mais l&#39;avis ne précise ni la nature exacte des travaux, ni les surfaces, ni le numéro du lot.</li><li>Le marché est alloti en 9 lots : le lot couverture n&#39;est qu&#39;une partie d&#39;un chantier plus large (accessibilité et rénovation énergétique).</li><li>Un lot désamiantage est prévu, ce qui peut compliquer la coordination du lot couverture.</li><li>Vos qualifications Qualibat 3111 et 3141 et votre certification RGE correspondent au métier visé, mais l&#39;avis n&#39;indique pas les qualifications exigées pour le lot.</li><li>Votre référence de réfection de toiture de groupe scolaire (180 000 € HT, 2025) est proche de ce type de chantier.</li><li>Le montant estimé n&#39;est pas indiqué, la taille réelle du lot reste inconnue.</li></ul>
-    
-    <div style="font-size:13px;margin-top:8px;"><strong>Exigences relevées dans l'avis :</strong></div>
-    <ul style="font-size:13px;margin:4px 0 0;padding-left:18px;">
-      <li>⚠️ Visite du site sur rendez-vous, selon les modalités du règlement de la consultation (caractère obligatoire non précisé dans l&#39;avis)</li>
-    </ul>
-    <div style="font-size:13px;margin-top:8px;color:#8a4b00;"><strong>Vigilance :</strong> Date limite de réponse : 19/01/2027 à 11h00. · Visite sur rendez-vous ; l&#39;avis ne dit pas si elle est obligatoire, à vérifier dans le règlement de la consultation. · Délai de travaux de 11 mois, période de préparation comprise, dans un groupe scolaire en site occupé ou contraint (non précisé). · Un lot désamiantage est prévu : risque de coordination avec le lot couverture, et présence d&#39;amiante possible en toiture (non précisé). · Variante autorisée pour le lot 4 et PSE pour le lot 6 ; la numérotation des lots n&#39;étant pas explicite dans l&#39;avis, il faut vérifier si le lot Couverture - Etanchéité est concerné. · Les critères d&#39;attribution et les pièces exigées ne sont pas détaillés dans l&#39;avis : il faut se référer au règlement de la consultation sur la plateforme Maximilien. · Aucun montant estimé n&#39;est indiqué.</div>
-    <div style="font-size:13px;margin-top:12px;">
-      <a href="https://marches.maximilien.fr/entreprise/consultation/952194?orgAcronyme=l6e" style="display:inline-block;background:#1f4fe0;color:#fff;text-decoration:none;padding:8px 12px;border-radius:6px;font-weight:bold;margin:0 8px 6px 0;">Dossier de consultation (DCE)</a>
-      <a href="https://www.boamp.fr/pages/avis/?q=idweb:26-116880">Voir l'avis complet sur le BOAMP →</a> <span style="color:#8a90a0;">réf. 26-116880</span>
-    </div>
-    
-  </td></tr>
-  <tr><td style="height:12px;"></td></tr>
-  
-  
-  
-  <tr><td style="font-size:12px;color:#8a90a0;padding:12px 0;line-height:1.5;">
-    Analyse automatique d'après les avis publiés au BOAMP, votre profil déclaré et les registres publics. Elle ne remplace pas la lecture du règlement de consultation :
-    les exigences marquées ⚠️ sont à vérifier.<br>
-    <a href="https://effikia.fr/" style="color:#5a6275;">Essai gratuit de 14 jours, sans carte bancaire</a><br>
-        Source : BOAMP (DILA), données publiques sous Licence Ouverte. <a href="https://effikia.fr/cgv.html" style="color:#8a90a0;">CGV</a> · <a href="https://effikia.fr/confidentialite.html" style="color:#8a90a0;">Confidentialité</a> · Effikia, Mathieu Dabrowski EI.
-  </td></tr>
-</table></td></tr></table>
-</body></html>
+</table>
+</td></tr></table>
+  </div>
+</div>
+<section class="ex-cta">
+  <div class="wrap">
+    <p>Le même email, pour votre métier et vos départements, chaque matin.</p>
+    <a class="btn lg" href="essai.html">Essayer gratuitement 14 jours</a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/logo-96.png" alt="" width="28" height="28"><span>Effik<b>ia</b></span></a>
+    <nav aria-label="Liens légaux">
+      <a href="exemple.html">Exemple</a><a href="index.html#tarifs">Tarifs</a><a href="index.html#faq">FAQ</a>
+      <a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Confidentialité</a>
+      <a href="mailto:contact@effikia.fr">contact@effikia.fr</a>
+    </nav>
+    <span>© 2026 Effikia, Mathieu Dabrowski EI</span>
+  </div>
+</footer>
+</body>
+</html>
